@@ -1,0 +1,119 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday Baby ❤️</title>
+<style>
+body{
+margin:0;
+font-family: 'Segoe UI', sans-serif;
+background: linear-gradient(135deg,#ff9a9e,#fad0c4);
+text-align:center;
+color:#333;
+}
+
+.container{
+max-width:900px;
+margin:auto;
+padding:30px;
+}
+
+h1{
+font-size:48px;
+color:#d6336c;
+}
+
+button{
+padding:15px 30px;
+font-size:20px;
+border:none;
+border-radius:30px;
+background:#ff4d6d;
+color:white;
+cursor:pointer;
+margin-top:40px;
+}
+
+.slideshow{
+margin-top:30px;
+max-width:700px;
+margin-left:auto;
+margin-right:auto;
+}
+
+.slideshow img{
+width:100%;
+border-radius:15px;
+display:none;
+box-shadow:0 10px 25px rgba(0,0,0,0.2);
+}
+
+.message{
+margin-top:30px;
+background:white;
+padding:25px;
+border-radius:15px;
+line-height:1.6;
+font-size:18px;
+white-space:pre-line;
+box-shadow:0 10px 20px rgba(0,0,0,0.15);
+display:none;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>Happy Birthday Baby ❤️</h1>
+
+<button onclick="startSurprise()">Tap to open your surprise ❤️</button>
+
+<div class="slideshow">
+<img src="images/photo1.jpg" class="slide">
+<img src="images/photo2.jpg" class="slide">
+<img src="images/photo3.jpg" class="slide">
+<img src="images/photo4.jpg" class="slide">
+</div>
+
+<div class="message" id="msg">
+Happy Birthday my love 🎂❤️
+I just want you to know how grateful I am to have you in my life. You make my days brighter and my heart so much happier. Sometimes I know I get angry but you always listen to me so calmly and patiently and that means more to me than I can ever explain.
+
+Thank you for understanding me even on my difficult days and still choosing to stay and love me.
+
+You are not just my love you are my comfort my safe place and my biggest support. I am really lucky to have someone like you. I hope this year brings you all the happiness success and love that you truly deserve.
+
+Happy Birthday again my love.
+I am always here for you just like you are for me.
+I love you so much. ❤️
+</div>
+
+<audio id="song" src="mp3/music.mp3" preload="auto"></audio>
+
+</div>
+
+<script>
+let index=0;
+let slides=document.querySelectorAll(".slide");
+
+function startSurprise(){
+document.getElementById("msg").style.display="block";
+document.getElementById("song").play();
+showSlides();
+}
+
+function showSlides(){
+slides.forEach(s=>s.style.display="none");
+index++;
+if(index>slides.length){index=1}
+slides[index-1].style.display="block";
+setTimeout(showSlides,3000);
+}
+</script>
+
+</body>
+</html>
